@@ -1,0 +1,55 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Runtime / outputs
+work/
+output/
+outputs/
+tmp/
+cache/
+*.log
+
+# Models & weights — managed by host model service, never bundle in this repo
+models/
+*.onnx
+*.pt
+*.safetensors
+
+# Real configs / secrets — only *.example.* committed
+*.env
+service.env
+config/service.env
+config/profiles.json
+
+# Test artifacts
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tiff
+*.docx
+*.xlsx
+*.sqlite
+*.db
+*.parquet
+!tests/**/fixtures/**
+
+# Local registry overrides
+agentd/cli_registry.json

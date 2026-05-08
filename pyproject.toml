@@ -1,0 +1,25 @@
+[project]
+name = "agentd-ocr-cli"
+version = "0.1.1"
+description = "Managed OCR CLI service for AgentD"
+requires-python = ">=3.10"
+dependencies = [
+    "PyMuPDF>=1.24.0",
+    "Pillow>=10.0.0",
+    "doclayout-yolo>=0.0.2",
+    "huggingface-hub>=0.20.0",
+    "openai>=1.0.0",
+    "rich>=13.0.0",
+    "opencv-python>=4.9.0",
+    "numpy>=1.26.0",
+]
+
+[project.scripts]
+ocr-core = "ocr.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

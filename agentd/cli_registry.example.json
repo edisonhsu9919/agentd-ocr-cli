@@ -1,0 +1,9 @@
+{
+  "_comment": "Add or merge this entry into the host AgentD agentd/cli_registry.json. The entrypoint must be an absolute path on the deployment machine.",
+  "name": "ocr-cli",
+  "entrypoint": "/opt/agentd-services/ocr-cli/current/bin/ocr-cli",
+  "cwd_policy": "session_dir",
+  "env_kind": "isolated",
+  "supports_detached": true,
+  "is_enabled": true
+}

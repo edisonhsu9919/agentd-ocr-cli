@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# ocr-cli: managed OCR entrypoint for AgentD
+#
+
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+SERVICE_DIR="$(dirname "$DIR")"
+VENV_PYTHON="$SERVICE_DIR/.venv/bin/python"
+
+if [ -f "$SERVICE_DIR/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$SERVICE_DIR/.env"
+  set +a
+fi
+
+if [ ! -f "$VENV_PYTHON" ]; then
+  echo "Error: Virtual environment not found at $VENV_PYTHON." >&2
+  echo "Create or link the service .venv first." >&2
+  exit 1
+fi
+
+export PYTHONPATH="$SERVICE_DIR/src"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$SERVICE_DIR/tmp/matplotlib}"
+export YOLO_CONFIG_DIR="${YOLO_CONFIG_DIR:-$SERVICE_DIR/tmp/ultralytics}"
+mkdir -p "$MPLCONFIGDIR" "$YOLO_CONFIG_DIR"
+cd "$SERVICE_DIR"
+
+exec "$VENV_PYTHON" "$SERVICE_DIR/cli.py" "$@"
